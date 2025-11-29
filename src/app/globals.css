@@ -1,0 +1,84 @@
+/* src/app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-purple-500/40 rounded-full hover:bg-purple-600 transition-all duration-300;
+  }
+}
+
+@layer components {
+  .chat-bubble {
+    @apply px-5 py-3 rounded-3xl max-w-xs md:max-w-sm lg:max-w-md break-words shadow-lg backdrop-blur-md relative;
+    animation: floatIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  .chat-bubble-me {
+    @apply bg-gradient-to-r from-purple-600 to-pink-600 text-white ml-auto rounded-br-md;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+  }
+
+  .chat-bubble-other {
+    @apply bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-bl-md;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .online-dot {
+    @apply absolute bottom-0 right-0 w-4 h-4 bg-green-500 rounded-full ring-4 ring-white dark:ring-gray-900 border-2 border-white shadow-lg;
+  }
+
+  .avatar-stack {
+    @apply flex -space-x-3;
+  }
+
+  .avatar-stack img {
+    @apply w-12 h-12 rounded-full ring-4 ring-white dark:ring-gray-900 shadow-md transition-all hover:scale-110 hover:z-10;
+  }
+}
+
+@layer utilities {
+  @keyframes floatIn {
+    0% {
+      opacity: 0;
+      transform: translateY(30px) scale(0.9);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes blob {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+  }
+
+  .animate-blob { animation: blob 7s infinite; }
+  .animation-delay-4000 { animation-delay: 4s; }
+
+  .glow-purple { box-shadow: 0 0 80px rgba(168, 85, 247, 0.6); }
+  .glow-pink { box-shadow: 0 0 80px rgba(236, 72, 153, 0.6); }
+
+  .typing-dots span {
+    @apply inline-block w-2 h-2 bg-gray-500 rounded-full mx-0.5 animate-bounce;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+}
